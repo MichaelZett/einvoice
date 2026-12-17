@@ -1,5 +1,10 @@
 # einvoice
 
+[![ci](https://github.com/MichaelZett/einvoice/actions/workflows/ci.yml/badge.svg)](https://github.com/MichaelZett/einvoice/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=MichaelZett_einvoice&metric=alert_status)](https://sonarcloud.io/project/overview?id=MichaelZett_einvoice)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=MichaelZett_einvoice&metric=coverage)](https://sonarcloud.io/component_measures?id=MichaelZett_einvoice&metric=coverage)
+[![Maven Central](https://img.shields.io/maven-central/v/de.zettsystems/einvoice)](https://central.sonatype.com/artifact/de.zettsystems/einvoice)
+
 Creates German invoices as PDF with embedded XML: ZUGFeRD / Factur-X in the profile EN 16931, which counts as an
 e-invoice (E-Rechnung) in Germany. Java 25 or newer.
 
@@ -45,8 +50,8 @@ are any.
 
 ## Validating
 
-`EInvoiceValidator.findings(pdf)` checks a file against PDF/A-3 and EN 16931. It needs one more dependency, about 40 MB,
-which is why it is not included:
+`EInvoiceValidator.findings(pdf)` checks a file against PDF/A-3 and EN 16931. It needs one more dependency, which is not
+included because creating invoices works without it:
 
 ```groovy
 implementation 'org.mustangproject:validator:2.27.0'
@@ -68,3 +73,4 @@ the coverage limits. `./gradlew publishToMavenLocal` installs the working copy f
 
 [Apache-2.0](LICENSE). The PDF is written with [OpenPDF](https://github.com/LibrePDF/OpenPDF), the XML with
 [Mustang](https://www.mustangproject.org/), the QR code with [ZXing](https://github.com/zxing/zxing).
+Together with their dependencies they take about 47 MB, most of it for Mustang.

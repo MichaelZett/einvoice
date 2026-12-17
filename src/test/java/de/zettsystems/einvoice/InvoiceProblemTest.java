@@ -45,6 +45,7 @@ class InvoiceProblemTest {
                 arguments(TOTAL_NEGATIVE, invoice(ITEM, item("-2", "10", VAT))),
                 arguments(EXEMPTION_REASONS_DIFFER, invoice(item("1", "10", Vat.exempt("a")), item("1", "10", Vat.exempt("b")))),
                 arguments(CHARACTER_NOT_PRINTABLE, invoice(named("Party 🎉"))),
+                arguments(CHARACTER_NOT_PRINTABLE, to(new Buyer(Address.german("Café 🎉", "Weg 1", "10115", "Berlin")))),
                 arguments(SELLER_ADDRESS_INCOMPLETE, from(sellerWith(Address.german("", "Weg 1", "10115", "Berlin")))),
                 arguments(SELLER_ADDRESS_INCOMPLETE, from(sellerWith(Address.german("Max", "", "10115", "Berlin")))),
                 arguments(SELLER_ADDRESS_INCOMPLETE, from(sellerWith(Address.german("Max", "Weg 1", "10115", "")))),
@@ -80,6 +81,12 @@ class InvoiceProblemTest {
         assertThat(invoice(item("0.0001", "0.1234", Vat.percent(100))).problems()).isEmpty();
         assertThat(invoice(item("1", "0", Vat.percent(new BigDecimal("0.01")))).problems()).isEmpty();
         assertThat(to(new Buyer(new Address("Max", "", "Weg 1", "", "Dublin", "IE"))).problems()).isEmpty();
+    }
+
+    @Test
+    void exemptionAndReverseChargeMayBeCombined() {
+        assertThat(invoice(SELLER, AUSTRIAN_BUYER, item("1", "10", Vat.reverseCharge()), item("1", "10", Vat.exempt("a")),
+                item("1", "10", Vat.exempt("a")), ITEM).problems()).isEmpty();
     }
 
     @ParameterizedTest
