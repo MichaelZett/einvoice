@@ -7,9 +7,9 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
-/** German notation for the printed invoice. */
+/** German notation for the printed invoice. Independent of the locale data, which a reduced Java runtime may lack. */
 final class GermanFormat {
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.GERMANY);
+    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.ROOT);
     private static final String MONEY_PATTERN = "#,##0.00 €";
     /** Unit prices may have up to four decimals. */
     private static final String PRICE_PATTERN = "#,##0.00## €";
@@ -46,6 +46,9 @@ final class GermanFormat {
 
     /** DecimalFormat is not thread-safe, hence a new one for every call. */
     private static String format(String pattern, BigDecimal value) {
-        return new DecimalFormat(pattern, DecimalFormatSymbols.getInstance(Locale.GERMANY)).format(value);
+        DecimalFormatSymbols symbols = DecimalFormatSymbols.getInstance(Locale.ROOT);
+        symbols.setDecimalSeparator(',');
+        symbols.setGroupingSeparator('.');
+        return new DecimalFormat(pattern, symbols).format(value);
     }
 }
