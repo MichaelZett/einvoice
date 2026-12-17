@@ -1,5 +1,7 @@
 # Changelog
 
+## Unreleased
+
 ## 1.0.0 - 2026-12-17
 
 - German invoices as PDF/A-3 with embedded XML (ZUGFeRD / Factur-X, EN 16931) and GiroCode.
